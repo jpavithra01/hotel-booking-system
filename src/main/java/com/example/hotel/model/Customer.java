@@ -14,8 +14,11 @@ public class Customer {
         this.email = email;
     }
 
-    public int getCustomerId() { return customerId; }
-    public String getName() { return name; }
-    public String getPhone() { return phone; }
-    public String getEmail() { return email; }
+    @Override
+    public String toString() {
+        return "Customer ID: " + customerId +
+               ", Name: " + name +
+               ", Phone: " + phone +
+               ", Email: " + email;
+    }
 }

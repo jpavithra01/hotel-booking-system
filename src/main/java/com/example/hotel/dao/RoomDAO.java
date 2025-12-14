@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 public class RoomDAO {
 
+    // Add Room
     public void addRoom(String number, String type, double price) {
 
         String sql = "INSERT INTO rooms (room_number, room_type, price, is_available) VALUES (?, ?, ?, true)";
@@ -27,6 +28,7 @@ public class RoomDAO {
         }
     }
 
+    // View All Rooms
     public ArrayList<Room> getAllRooms() {
 
         ArrayList<Room> list = new ArrayList<>();
@@ -51,5 +53,21 @@ public class RoomDAO {
         }
 
         return list;
+    }
+
+    // ⭐ NEW METHOD: Mark room available (used during vacate)
+    public void markRoomAvailable(int roomId) {
+
+        String sql = "UPDATE rooms SET is_available = true WHERE room_id = ?";
+
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, roomId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -23,4 +23,13 @@ public class Booking {
     public int getCustomerId() { return customerId; }
     public Date getCheckIn() { return checkIn; }
     public Date getCheckOut() { return checkOut; }
+
+    @Override
+    public String toString() {
+        return "Booking ID: " + bookingId +
+               ", Room ID: " + roomId +
+               ", Customer ID: " + customerId +
+               ", Check-in: " + checkIn +
+               ", Check-out: " + checkOut;
+    }
 }

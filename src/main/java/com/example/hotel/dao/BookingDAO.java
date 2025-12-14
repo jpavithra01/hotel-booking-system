@@ -8,10 +8,10 @@ import java.util.ArrayList;
 
 public class BookingDAO {
 
+    // Add Booking
     public void addBooking(Booking b) {
 
-        String sql = "INSERT INTO bookings (room_id, customer_id, checkin_date, checkout_date) "
-                   + "VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO bookings (room_id, customer_id, checkin_date, checkout_date) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DBUtil.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -29,6 +29,7 @@ public class BookingDAO {
         }
     }
 
+    // View All Bookings
     public ArrayList<Booking> getAllBookings() {
 
         ArrayList<Booking> list = new ArrayList<>();
@@ -39,14 +40,13 @@ public class BookingDAO {
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                Booking b = new Booking(
+                list.add(new Booking(
                         rs.getInt("booking_id"),
                         rs.getInt("room_id"),
                         rs.getInt("customer_id"),
                         rs.getDate("checkin_date"),
                         rs.getDate("checkout_date")
-                );
-                list.add(b);
+                ));
             }
 
         } catch (SQLException e) {
@@ -54,5 +54,37 @@ public class BookingDAO {
         }
 
         return list;
+    }
+
+    // ⭐ VACATE ROOM
+    public void vacateRoom(int bookingId) {
+
+        String getRoomSql = "SELECT room_id FROM bookings WHERE booking_id = ?";
+        String deleteSql = "DELETE FROM bookings WHERE booking_id = ?";
+
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps1 = con.prepareStatement(getRoomSql);
+             PreparedStatement ps2 = con.prepareStatement(deleteSql)) {
+
+            ps1.setInt(1, bookingId);
+            ResultSet rs = ps1.executeQuery();
+
+            if (rs.next()) {
+                int roomId = rs.getInt("room_id");
+
+                ps2.setInt(1, bookingId);
+                ps2.executeUpdate();
+
+                // Mark room available
+                new RoomDAO().markRoomAvailable(roomId);
+
+                System.out.println("✔ Room vacated successfully!");
+            } else {
+                System.out.println("❌ Booking ID not found!");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
