@@ -1,6 +1,9 @@
 package com.example.hotel.ui;
 
 import com.example.hotel.dao.*;
+import com.example.hotel.util.*;
+
+
 import com.example.hotel.model.*;
 
 import java.time.LocalDate;
@@ -51,10 +54,24 @@ public class MainUI {
                 case 2:
                     System.out.print("Customer Name: ");
                     String name = sc.next();
-                    System.out.print("Phone: ");
-                    String phone = sc.next();
-                    System.out.print("Email: ");
-                    String email = sc.next();
+                
+
+                    String phone;
+                    do {
+                        System.out.print("Phone (10-15 digits): ");
+                        phone = sc.next();
+                        if (!ValidationUtil.isValidPhone(phone))
+                            System.out.println("❌ Invalid phone! Enter only digits, 10-15 characters.");
+                    } while (!ValidationUtil.isValidPhone(phone));
+
+                    String email;
+                    do {
+                        System.out.print("Email: ");
+                        email = sc.next();
+                        if (!ValidationUtil.isValidEmail(email))
+                            System.out.println("❌ Invalid email format!");
+                    } while (!ValidationUtil.isValidEmail(email));
+
                     customerDAO.addCustomer(name, phone, email);
                     break;
 
