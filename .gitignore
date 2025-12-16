@@ -1,10 +1,14 @@
-# Maven
-/target/
-
 # Eclipse
-/.classpath
-/.project
-/.settings/
+.classpath
+.project
+.settings/
 
-# Database secrets
+# Maven
+target/
+
+# IDE files
+*.iml
+
+# Sensitive config
 db.properties
+.env
