@@ -3,7 +3,11 @@ package com.example.hotel.ui;
 import com.example.hotel.dao.*;
 import com.example.hotel.model.*;
 
-import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+
 import java.util.Scanner;
 
 public class MainUI {
@@ -15,7 +19,8 @@ public class MainUI {
         RoomDAO roomDAO = new RoomDAO();
         CustomerDAO customerDAO = new CustomerDAO();
         BookingDAO bookingDAO = new BookingDAO();
-
+        
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         while (true) {
 
             System.out.println("\n===== HOTEL BOOKING SYSTEM =====");
@@ -54,16 +59,32 @@ public class MainUI {
                     break;
 
                 case 3:
-                    System.out.print("Room ID: ");
-                    int roomId = sc.nextInt();
-                    System.out.print("Customer ID: ");
-                    int customerId = sc.nextInt();
-                    System.out.print("Check-in Date (yyyy-mm-dd): ");
-                    Date in = Date.valueOf(sc.next());
-                    System.out.print("Check-out Date (yyyy-mm-dd): ");
-                    Date out = Date.valueOf(sc.next());
+                	try {
+                        System.out.print("Room ID: ");
+                        int roomId = sc.nextInt();
 
-                    bookingDAO.addBooking(new Booking(0, roomId, customerId, in, out));
+                        System.out.print("Customer ID: ");
+                        int customerId = sc.nextInt();
+
+                        System.out.print("Check-in Date (yyyy-MM-dd): ");
+                        LocalDate checkIn = LocalDate.parse(sc.next(), formatter);
+
+                        System.out.print("Check-out Date (yyyy-MM-dd): ");
+                        LocalDate checkOut = LocalDate.parse(sc.next(), formatter);
+
+                        if (checkOut.isBefore(checkIn)) {
+                            System.out.println("❌ Check-out date must be after check-in date.");
+                            break;
+                        }
+
+                        bookingDAO.addBooking(
+                                new Booking(0, roomId, customerId, checkIn, checkOut)
+                        );
+
+                    } catch (DateTimeParseException e) {
+                        System.out.println("❌ Invalid date format or invalid date!");
+                        System.out.println("✔ Please enter date like: 2025-12-25");
+                    }
                     break;
 
                 case 4:
@@ -77,9 +98,23 @@ public class MainUI {
                     break;
 
                 case 6:
-                    for (Booking b : bookingDAO.getAllBookings())
-                        System.out.println(b);
+                    List<Booking> bookings = bookingDAO.getAllBookings();
+
+                    if (bookings.isEmpty()) {
+                        System.out.println("❌ No bookings found.");
+                    } else {
+                        for (Booking b : bookings) {
+                            System.out.println(
+                                "Booking ID: " + b.getBookingId() +
+                                ", Room ID: " + b.getRoomId() +
+                                ", Customer ID: " + b.getCustomerId() +
+                                ", Check-in: " + b.getCheckIn() +
+                                ", Check-out: " + b.getCheckOut()
+                            );
+                        }
+                    }
                     break;
+
 
                 case 7:
                     System.out.print("Enter Booking ID to vacate: ");

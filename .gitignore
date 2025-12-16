@@ -1,6 +1,10 @@
+# Maven
 /target/
-.settings/
-.classpath
-.project
-*.log
-*.properties
+
+# Eclipse
+/.classpath
+/.project
+/.settings/
+
+# Database secrets
+db.properties

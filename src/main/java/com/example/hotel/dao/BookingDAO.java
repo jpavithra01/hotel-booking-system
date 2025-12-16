@@ -4,7 +4,11 @@ import com.example.hotel.model.Booking;
 import com.example.hotel.util.DBUtil;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
+
+
+
 
 public class BookingDAO {
 
@@ -18,8 +22,8 @@ public class BookingDAO {
 
             ps.setInt(1, b.getRoomId());
             ps.setInt(2, b.getCustomerId());
-            ps.setDate(3, b.getCheckIn());
-            ps.setDate(4, b.getCheckOut());
+            ps.setDate(3,Date.valueOf (b.getCheckIn()));
+            ps.setDate(4,Date.valueOf (b.getCheckOut()));
 
             ps.executeUpdate();
             System.out.println("✔ Room booked successfully!");
@@ -40,12 +44,15 @@ public class BookingDAO {
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
+                LocalDate checkIn = rs.getDate("checkin_date").toLocalDate();
+                LocalDate checkOut = rs.getDate("checkout_date").toLocalDate();
+                
                 list.add(new Booking(
                         rs.getInt("booking_id"),
                         rs.getInt("room_id"),
                         rs.getInt("customer_id"),
-                        rs.getDate("checkin_date"),
-                        rs.getDate("checkout_date")
+                        checkIn,
+                        checkOut
                 ));
             }
 

@@ -21,6 +21,10 @@ public class CustomerDAO {
             ps.executeUpdate();
 
             System.out.println("✔ Customer added successfully!");
+        }
+        catch (SQLIntegrityConstraintViolationException e) {
+                System.out.println("❌ Customer already exists with same phone or email!");
+
 
         } catch (SQLException e) {
             e.printStackTrace();

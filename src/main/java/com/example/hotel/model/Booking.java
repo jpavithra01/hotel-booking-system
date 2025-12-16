@@ -1,16 +1,16 @@
 package com.example.hotel.model;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 public class Booking {
 
     private int bookingId;
     private int roomId;
     private int customerId;
-    private Date checkIn;
-    private Date checkOut;
+    private LocalDate checkIn;
+    private LocalDate checkOut;
 
-    public Booking(int bookingId, int roomId, int customerId, Date checkIn, Date checkOut) {
+    public Booking(int bookingId, int roomId, int customerId, LocalDate checkIn, LocalDate checkOut) {
         this.bookingId = bookingId;
         this.roomId = roomId;
         this.customerId = customerId;
@@ -21,8 +21,8 @@ public class Booking {
     public int getBookingId() { return bookingId; }
     public int getRoomId() { return roomId; }
     public int getCustomerId() { return customerId; }
-    public Date getCheckIn() { return checkIn; }
-    public Date getCheckOut() { return checkOut; }
+    public LocalDate getCheckIn() { return checkIn; }
+    public LocalDate getCheckOut() { return checkOut; }
 
     @Override
     public String toString() {
